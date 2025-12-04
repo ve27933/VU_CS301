@@ -1,21 +1,9 @@
-//#pragma once
-//template <class T>
-//
-//class Accum
-//{
-//	private:
-//		T total;
-//	public:
-//		Accum(T start) : total(start){};
-//		T operator+=(const T& t){return total = total + t;};
-//		T GetTotal() {return total;}
-//};
-
-
+//? When to call Destructor
 #ifndef BINARY_SEARCH_TREE_H_
 #define BINARY_SEARCH_TREE_H_
 
 #include <iostream>  // For NULL
+using namespace std;
 
 // Binary node and forward declaration
 
@@ -44,10 +32,8 @@ class BinarySearchTree
 		{
 		}
 
-		//BinarySearchTree( const BinarySearchTree & rhs );
+		BinarySearchTree( const BinarySearchTree & rhs );
 		//~BinarySearchTree( );
-		
-		//void insert( const EType & x );
 		
 		/**
         * Insert x into the tree; duplicates are ignored
@@ -55,9 +41,29 @@ class BinarySearchTree
         //template <class EType>
         void insert(const EType & x)
         {
-	       //insert(x, root);
+	       insert(x, root);
         }
 
+		/**
+		* Test if the tree is logically empty
+		* Return true for empty and false otherwise
+		*/
+		bool isEmpty() const
+		{
+			return root == NULL;
+		}
+		
+		/**
+		* Print the tree contents in a sorted order
+		*/
+		void printTree() const
+		{
+			if (isEmpty())
+				cout << "Empty tree" << endl;
+			else
+				printTree(root);
+		}
+		
 		//const BinarySearchTree & operator=(const BinarySearchTree & rhs);
 		
 	private:
@@ -86,6 +92,20 @@ class BinarySearchTree
 				; // Duplicate, do nothing
 		}
 
+		/**
+		* Internal method to print a subtree rooted at t in sorted order
+		*/
+		void printTree(BinaryNode<EType> *t) const
+		{
+			if (t != NULL)
+			{
+				//? Would it not go to the printThree recursive call again before next statement of cout?
+				printTree(t -> left);
+				cout << t->element << endl;
+				printTree(t->right);
+			}
+			
+		}
 
 };
 

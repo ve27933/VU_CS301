@@ -19,9 +19,14 @@ int main()
 	//? t
 	BinarySearchTree<int> t(ITEM_NOT_FOUND);
 	//? NUMS
-	int NUMS = 30;
+	int NUMS = 5;
 	int i;
 	
+	cout << "inserting element (1 to 5) in the tree" << endl;
+	for (i = 0; i<= NUMS; i++)
+		t.insert(i);
+	
+	t.printTree();
 	
 	return 0;
 }
